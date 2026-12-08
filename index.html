@@ -1221,6 +1221,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(240,193,75,.45);b
 .iov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:14px}
 .ioc{background:linear-gradient(160deg,#151312,#0b0b0c);border:1px solid rgba(240,193,75,.4);border-radius:20px;padding:18px;max-width:430px;width:100%;max-height:85vh;overflow:auto;color:#f5e6c4;box-shadow:0 12px 40px rgba(0,0,0,.8)}
 .ioc li{color:#e9ddc0;font-size:14.5px}
+
+.qbox{border:1px solid var(--line);background:var(--mint);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.7;color:var(--ink)}
+.qbox .qbig{font-size:16.5px;font-weight:800;margin-bottom:2px}
+.qbox .qmut{color:var(--muted);font-size:12px}
+.qbox.turn{border-color:var(--green);background:var(--greenbg)}
+.qbox.turn .qbig{color:var(--green)}
+.qbox.soon{border-color:var(--gold);background:var(--goldbg)}
+.qbox.soon .qbig{color:var(--gold)}
+.qbox.err{background:transparent;border-style:dashed;color:var(--muted)}
+.qdoc{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.qdoc .ql{flex:1;min-width:0}
+.qdoc .qs{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.2px}
+.qdoc .qv{font-size:14px;font-weight:800;margin-top:2px}
 .formerr{display:none;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#2a0d0d;border:1px solid rgba(240,193,75,.5);color:#ffd9a1;font-size:13px;line-height:1.7;text-align:right}
 .formerr.on{display:block}
 #appErr{position:fixed;top:0;left:0;right:0;z-index:99999;display:none;align-items:center;gap:8px;background:#3a0d0d;color:#ffd9a1;border-bottom:1px solid #f0c14b;padding:10px 12px;font:600 12px/1.6 system-ui,-apple-system,sans-serif;text-align:right}
@@ -1667,7 +1680,7 @@ function viewDocs() {
 }
 function viewHome() {
   var c = DB.clinic;
-  return "".concat(topbar(), "\n  <main>\n    <div class=\"card\">\n      <div class=\"doc\">\n        ").concat(c.photo ? "<div class=\"avatar\" style=\"padding:0;overflow:hidden;background:none\"><img src=\"".concat(esc(c.photo), "\" alt=\"\" style=\"width:100%;height:100%;object-fit:cover;display:block\"></div>") : "<div class=\"avatar\">".concat(esc(c.doctor.replace('د. ', '').trim().split(' ')[0]), "</div>"), "\n        <div class=\"grow\">\n          <div class=\"name\">").concat(esc(c.doctor), "</div>\n          <div class=\"spec\">").concat(esc(c.spec), "</div>\n        </div>\n      </div>\n      <div class=\"meta\" style=\"display:flex;flex-wrap:wrap;gap:6px;margin-top:12px\">\n        <span class=\"pill\">").concat(ic('clock', 15), " ").concat(esc(c.hours), "</span>\n        <span class=\"pill gray\">").concat(ic('pin', 15), " ").concat(esc(c.address), "</span>\n      </div>\n      <div class=\"hr\"></div>\n      <button class=\"btn primary\" onclick=\"go('book')\">").concat(ic('cal'), " \u0627\u062D\u062C\u0632 \u0645\u0639\u0627\u062F\u0643 \u062F\u0644\u0648\u0642\u062A\u064A</button>\n      <div class=\"row2\" style=\"margin-top:10px\">\n        <button class=\"btn\" onclick=\"go('mine')\">").concat(ic('ticket'), " \u0645\u0648\u0627\u0639\u064A\u062F\u064A</button>\n        <a class=\"btn wa\" href=\"").concat(wa(c.phone, 'السلام عليكم، عايز أحجز معاد في العيادة'), "\" target=\"_blank\">").concat(ic('chat'), " \u0648\u0627\u062A\u0633\u0627\u0628</a>\n      </div>\n      <button class=\"btn\" style=\"margin-top:10px\" onclick=\"go('visit')\">").concat(ic('pin'), " \u0637\u0644\u0628 \u0632\u064A\u0627\u0631\u0629 \u0645\u0646\u0632\u0644\u064A\u0629</button>\n      <button class=\"btn\" style=\"margin-top:10px\" onclick=\"installApp()\">").concat(ic('dl'), " \u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0639\u0644\u0649 \u0645\u0648\u0628\u0627\u064A\u0644\u0643</button>\n    </div>\n\n    <div class=\"sec\" style=\"margin-top:14px\">\n      <h2>\u0625\u0632\u0627\u064A \u062A\u062D\u062C\u0632\u061F</h2>\n      <div class=\"card\">\n        <div class=\"kv\"><span>\u0661</span><b>\u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u064A\u0648\u0645 \u0648\u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u0644\u064A \u062A\u0646\u0627\u0633\u0628\u0643</b></div>\n        <div class=\"kv\"><span>\u0662</span><b>\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0631\u0642\u0645 \u062A\u0644\u064A\u0641\u0648\u0646\u0643</b></div>\n        <div class=\"kv\"><span>\u0663</span><b>\u062E\u062F \u0643\u0648\u062F \u0627\u0644\u062D\u062C\u0632 \u0648\u0627\u0628\u0639\u062A\u0647 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0627\u0644\u0639\u064A\u0627\u062F\u0629</b></div>\n      </div>\n    </div>\n\n    <div class=\"sec\">\n      <h2>\u0627\u0644\u0639\u064A\u0627\u062F\u0629</h2>\n      <div class=\"card\">\n        <div class=\"kv\"><span>\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F</span><b>").concat(esc(c.hours), "</b></div>\n        <div class=\"kv\"><span>\u0627\u0644\u0639\u0646\u0648\u0627\u0646</span><b>").concat(esc(c.address), "</b></div>\n        <div class=\"kv\"><span>\u062A\u0644\u064A\u0641\u0648\u0646</span><b dir=\"ltr\">").concat(esc(c.phone), "</b></div>\n        <div class=\"hr\"></div>\n        <a class=\"btn\" href=\"tel:").concat(esc(c.phone), "\">").concat(ic('phone'), " \u0627\u062A\u0635\u0644 \u0628\u0627\u0644\u0639\u064A\u0627\u062F\u0629</a>\n      </div>\n    </div>\n    <div class=\"footer\">\u0639\u064A\u0627\u062F\u062A\u0643 \xB7 \u062A\u0637\u0628\u064A\u0642 \u062D\u062C\u0632 \u0648\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0639\u064A\u0627\u062F\u0629 \xB7 \u0646\u0633\u062E\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629</div>\n  </main>");
+  return "".concat(topbar(), "\n  <main>\n    <div class=\"card\">\n      <div class=\"doc\">\n        ").concat(c.photo ? "<div class=\"avatar\" style=\"padding:0;overflow:hidden;background:none\"><img src=\"".concat(esc(c.photo), "\" alt=\"\" style=\"width:100%;height:100%;object-fit:cover;display:block\"></div>") : "<div class=\"avatar\">".concat(esc(c.doctor.replace('د. ', '').trim().split(' ')[0]), "</div>"), "\n        <div class=\"grow\">\n          <div class=\"name\">").concat(esc(c.doctor), "</div>\n          <div class=\"spec\">").concat(esc(c.spec), "</div>\n        </div>\n      </div>\n      <div class=\"meta\" style=\"display:flex;flex-wrap:wrap;gap:6px;margin-top:12px\">\n        <span class=\"pill\">").concat(ic('clock', 15), " ").concat(esc(c.hours), "</span>\n        <span class=\"pill gray\">").concat(ic('pin', 15), " ").concat(esc(c.address), "</span>\n      </div>\n      <div id=\"qBox\" class=\"qbox\" style=\"margin-top:12px\">\u0628\u0646\u062C\u064A\u0628 \u062D\u0627\u0644\u0629 \u0627\u0644\u062F\u0648\u0631\u2026</div>\n      <div class=\"hr\"></div>\n      <button class=\"btn primary\" onclick=\"go('book')\">").concat(ic('cal'), " \u0627\u062D\u062C\u0632 \u0645\u0639\u0627\u062F\u0643 \u062F\u0644\u0648\u0642\u062A\u064A</button>\n      <div class=\"row2\" style=\"margin-top:10px\">\n        <button class=\"btn\" onclick=\"go('mine')\">").concat(ic('ticket'), " \u0645\u0648\u0627\u0639\u064A\u062F\u064A</button>\n        <a class=\"btn wa\" href=\"").concat(wa(c.phone, 'السلام عليكم، عايز أحجز معاد في العيادة'), "\" target=\"_blank\">").concat(ic('chat'), " \u0648\u0627\u062A\u0633\u0627\u0628</a>\n      </div>\n      <button class=\"btn\" style=\"margin-top:10px\" onclick=\"go('visit')\">").concat(ic('pin'), " \u0637\u0644\u0628 \u0632\u064A\u0627\u0631\u0629 \u0645\u0646\u0632\u0644\u064A\u0629</button>\n      <button class=\"btn\" style=\"margin-top:10px\" onclick=\"installApp()\">").concat(ic('dl'), " \u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0639\u0644\u0649 \u0645\u0648\u0628\u0627\u064A\u0644\u0643</button>\n    </div>\n\n    <div class=\"sec\" style=\"margin-top:14px\">\n      <h2>\u0625\u0632\u0627\u064A \u062A\u062D\u062C\u0632\u061F</h2>\n      <div class=\"card\">\n        <div class=\"kv\"><span>\u0661</span><b>\u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u064A\u0648\u0645 \u0648\u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u0644\u064A \u062A\u0646\u0627\u0633\u0628\u0643</b></div>\n        <div class=\"kv\"><span>\u0662</span><b>\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u0643 \u0648\u0631\u0642\u0645 \u062A\u0644\u064A\u0641\u0648\u0646\u0643</b></div>\n        <div class=\"kv\"><span>\u0663</span><b>\u062E\u062F \u0643\u0648\u062F \u0627\u0644\u062D\u062C\u0632 \u0648\u0627\u0628\u0639\u062A\u0647 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0627\u0644\u0639\u064A\u0627\u062F\u0629</b></div>\n      </div>\n    </div>\n\n    <div class=\"sec\">\n      <h2>\u0627\u0644\u0639\u064A\u0627\u062F\u0629</h2>\n      <div class=\"card\">\n        <div class=\"kv\"><span>\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F</span><b>").concat(esc(c.hours), "</b></div>\n        <div class=\"kv\"><span>\u0627\u0644\u0639\u0646\u0648\u0627\u0646</span><b>").concat(esc(c.address), "</b></div>\n        <div class=\"kv\"><span>\u062A\u0644\u064A\u0641\u0648\u0646</span><b dir=\"ltr\">").concat(esc(c.phone), "</b></div>\n        <div class=\"hr\"></div>\n        <a class=\"btn\" href=\"tel:").concat(esc(c.phone), "\">").concat(ic('phone'), " \u0627\u062A\u0635\u0644 \u0628\u0627\u0644\u0639\u064A\u0627\u062F\u0629</a>\n      </div>\n    </div>\n    <div class=\"footer\">\u0639\u064A\u0627\u062F\u062A\u0643 \xB7 \u062A\u0637\u0628\u064A\u0642 \u062D\u062C\u0632 \u0648\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0639\u064A\u0627\u062F\u0629 \xB7 \u0646\u0633\u062E\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629</div>\n  </main>");
 }
 var booking = {
   date: todayISO(),
@@ -1992,7 +2005,7 @@ function viewConfirm(id) {
     area: ac.area || ''
   }) : DB.clinic;
   var msg = "\u062D\u062C\u0632 \u0645\u0639\u0627\u062F \u0641\u064A ".concat(c.name, "\n\u0627\u0644\u0627\u0633\u0645: ").concat(a.name, "\n\u0627\u0644\u064A\u0648\u0645: ").concat(dayName(a.date), " ").concat(fmtDate(a.date), "\n\u0627\u0644\u0633\u0627\u0639\u0629: ").concat(timeShort(a.time), "\n\u0643\u0648\u062F \u0627\u0644\u062D\u062C\u0632: ").concat(a.code);
-  return "".concat(topbar(null, c), "\n  <main>\n    <div class=\"card center\" style=\"padding:26px 18px\">\n      <div style=\"font-size:44px;line-height:1\">").concat(ic('check', 46), "</div>\n      <div class=\"big\" style=\"margin-top:8px\">\u062A\u0645 \u0627\u0644\u062D\u062C\u0632</div>\n      <div style=\"color:var(--muted);font-size:13px\">\u0627\u062D\u062A\u0641\u0638 \u0628\u0643\u0648\u062F \u0627\u0644\u062D\u062C\u0632 \u0648\u0627\u0639\u0631\u0636\u0647 \u0641\u064A \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644</div>\n      <div style=\"margin:16px 0\"><span class=\"code\" style=\"font-size:20px;padding:8px 16px\">").concat(esc(a.code), "</span></div>\n      ").concat(a.key ? "<div class=\"note info\" style=\"margin:0 0 12px\">\u0631\u0645\u0632 \u0627\u0644\u0627\u0633\u062A\u0639\u0644\u0627\u0645: <b dir=\"ltr\" class=\"code\">".concat(esc(a.key), "</b><br>\u0627\u062D\u0641\u0638\u0647 \u0639\u0634\u0627\u0646 \u062A\u062A\u0627\u0628\u0639 \u062D\u062C\u0632\u0643 \u0645\u0646 \xAB\u0645\u0648\u0627\u0639\u064A\u062F\u064A\xBB \u2014 \u0645\u0646 \u063A\u064A\u0631\u0647 \u0645\u062D\u062F\u0634 \u064A\u0642\u062F\u0631 \u064A\u0634\u0648\u0641 \u0628\u064A\u0627\u0646\u0627\u062A\u0643</div>") : '', "\n      <div class=\"hr\"></div>\n      <div class=\"kv\"><span>\u0627\u0644\u0627\u0633\u0645</span><b>").concat(esc(a.name), "</b></div>\n      <div class=\"kv\"><span>\u0627\u0644\u064A\u0648\u0645</span><b>").concat(dayName(a.date), " ").concat(fmtDate(a.date), "</b></div>\n      <div class=\"kv\"><span>\u0627\u0644\u0633\u0627\u0639\u0629</span><b dir=\"ltr\">").concat(esc(timeShort(a.time)), "</b></div>\n      <div class=\"kv\"><span>\u0627\u0644\u0639\u064A\u0627\u062F\u0629</span><b>").concat(esc(c.address), "</b></div>\n    </div>\n    <div class=\"note\" style=\"margin-top:12px\" id=\"arrivalNote\">\u064A\u064F\u0631\u062C\u0649 \u0627\u0644\u062D\u0636\u0648\u0631 \u0642\u0628\u0644 \u0645\u0648\u0639\u062F \u0627\u0644\u062D\u062C\u0632 \u0628\u064015 \u062F\u0642\u064A\u0642\u0629. \u0644\u0648 \u0627\u062A\u0623\u062E\u0631\u062A \u0623\u0643\u062A\u0631 \u0645\u0646 10 \u062F\u0642\u0627\u0626\u0642\u060C \u0645\u0645\u0643\u0646 \u062A\u0641\u0642\u062F \u062F\u0648\u0631\u0643 \u0641\u064A \u0627\u0644\u0645\u0648\u0639\u062F \u0627\u0644\u0645\u062D\u062C\u0648\u0632 \u0648\u062A\u0646\u062A\u0638\u0631 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0637\u0628\u064A\u0628 \u064A\u062D\u062F\u062F \u0644\u0643 \u0645\u0648\u0639\u062F\u064B\u0627 \u0628\u062F\u064A\u0644\u064B\u0627 \u062E\u0644\u0627\u0644 \u0646\u0641\u0633 \u0627\u0644\u0632\u064A\u0627\u0631\u0629\u060C \u062D\u0633\u0628 \u0627\u0644\u0645\u062A\u0627\u062D.</div>\n    <div style=\"margin-top:12px\">\n      <a class=\"btn wa\" href=\"").concat(wa(c.phone, msg), "\" target=\"_blank\">").concat(ic('chat'), " \u0627\u0628\u0639\u062A \u0627\u0644\u062A\u0623\u0643\u064A\u062F \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0627\u0644\u0639\u064A\u0627\u062F\u0629</a>\n    </div>\n    <div class=\"row2\" style=\"margin-top:10px\">\n      <button class=\"btn\" onclick=\"go('mine')\">").concat(ic('ticket'), " \u0645\u0648\u0627\u0639\u064A\u062F\u064A</button>\n      <button class=\"btn ghost\" onclick=\"go('')\">\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629</button>\n    </div>\n    <div class=\"note info\" style=\"margin-top:14px\">\u0627\u062D\u062A\u0641\u0638 \u0628\u0643\u0648\u062F \u0627\u0644\u062D\u062C\u0632 \u062F\u0647. \u0648\u0644\u0648 \u0645\u0634 \u0647\u062A\u0642\u062F\u0631 \u062A\u062C\u064A \u0643\u0644\u0645 \u0627\u0644\u0639\u064A\u0627\u062F\u0629 \u0639\u0634\u0627\u0646 \u0627\u0644\u0645\u064A\u0639\u0627\u062F \u064A\u062A\u0641\u0636\u0649 \u0644\u062D\u062F \u062A\u0627\u0646\u064A.</div>\n  </main>");
+  return "".concat(topbar(null, c), "\n  <main>\n    <div class=\"card center\" style=\"padding:26px 18px\">\n      <div style=\"font-size:44px;line-height:1\">").concat(ic('check', 46), "</div>\n      <div class=\"big\" style=\"margin-top:8px\">\u062A\u0645 \u0627\u0644\u062D\u062C\u0632</div>\n      <div style=\"color:var(--muted);font-size:13px\">\u0627\u062D\u062A\u0641\u0638 \u0628\u0643\u0648\u062F \u0627\u0644\u062D\u062C\u0632 \u0648\u0627\u0639\u0631\u0636\u0647 \u0641\u064A \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644</div>\n      <div style=\"margin:16px 0\"><span class=\"code\" style=\"font-size:20px;padding:8px 16px\">").concat(esc(a.code), "</span></div>\n      ").concat(a.key ? "<div class=\"note info\" style=\"margin:0 0 12px\">\u0631\u0645\u0632 \u0627\u0644\u0627\u0633\u062A\u0639\u0644\u0627\u0645: <b dir=\"ltr\" class=\"code\">".concat(esc(a.key), "</b><br>\u0627\u062D\u0641\u0638\u0647 \u0639\u0634\u0627\u0646 \u062A\u062A\u0627\u0628\u0639 \u062D\u062C\u0632\u0643 \u0645\u0646 \xAB\u0645\u0648\u0627\u0639\u064A\u062F\u064A\xBB \u2014 \u0645\u0646 \u063A\u064A\u0631\u0647 \u0645\u062D\u062F\u0634 \u064A\u0642\u062F\u0631 \u064A\u0634\u0648\u0641 \u0628\u064A\u0627\u0646\u0627\u062A\u0643</div>") : '', "\n      <div class=\"hr\"></div>\n      <div class=\"kv\"><span>\u0627\u0644\u0627\u0633\u0645</span><b>").concat(esc(a.name), "</b></div>\n      <div class=\"kv\"><span>\u0627\u0644\u064A\u0648\u0645</span><b>").concat(dayName(a.date), " ").concat(fmtDate(a.date), "</b></div>\n      <div class=\"kv\"><span>\u0627\u0644\u0633\u0627\u0639\u0629</span><b dir=\"ltr\">").concat(esc(timeShort(a.time)), "</b></div>\n      <div class=\"kv\"><span>\u0627\u0644\u0639\u064A\u0627\u062F\u0629</span><b>").concat(esc(c.address), "</b></div>\n    </div>\n    <div id=\"qBox\" class=\"qbox\" style=\"margin-top:12px\">\u0628\u0646\u062C\u064A\u0628 \u062D\u0627\u0644\u0629 \u0627\u0644\u062F\u0648\u0631\u2026</div>\n    <div class=\"note\" style=\"margin-top:12px\" id=\"arrivalNote\">\u064A\u064F\u0631\u062C\u0649 \u0627\u0644\u062D\u0636\u0648\u0631 \u0642\u0628\u0644 \u0645\u0648\u0639\u062F \u0627\u0644\u062D\u062C\u0632 \u0628\u064015 \u062F\u0642\u064A\u0642\u0629. \u0644\u0648 \u0627\u062A\u0623\u062E\u0631\u062A \u0623\u0643\u062A\u0631 \u0645\u0646 10 \u062F\u0642\u0627\u0626\u0642\u060C \u0645\u0645\u0643\u0646 \u062A\u0641\u0642\u062F \u062F\u0648\u0631\u0643 \u0641\u064A \u0627\u0644\u0645\u0648\u0639\u062F \u0627\u0644\u0645\u062D\u062C\u0648\u0632 \u0648\u062A\u0646\u062A\u0638\u0631 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0637\u0628\u064A\u0628 \u064A\u062D\u062F\u062F \u0644\u0643 \u0645\u0648\u0639\u062F\u064B\u0627 \u0628\u062F\u064A\u0644\u064B\u0627 \u062E\u0644\u0627\u0644 \u0646\u0641\u0633 \u0627\u0644\u0632\u064A\u0627\u0631\u0629\u060C \u062D\u0633\u0628 \u0627\u0644\u0645\u062A\u0627\u062D.</div>\n    <div style=\"margin-top:12px\">\n      <a class=\"btn wa\" href=\"").concat(wa(c.phone, msg), "\" target=\"_blank\">").concat(ic('chat'), " \u0627\u0628\u0639\u062A \u0627\u0644\u062A\u0623\u0643\u064A\u062F \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0627\u0644\u0639\u064A\u0627\u062F\u0629</a>\n    </div>\n    <div class=\"row2\" style=\"margin-top:10px\">\n      <button class=\"btn\" onclick=\"go('mine')\">").concat(ic('ticket'), " \u0645\u0648\u0627\u0639\u064A\u062F\u064A</button>\n      <button class=\"btn ghost\" onclick=\"go('')\">\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629</button>\n    </div>\n    <div class=\"note info\" style=\"margin-top:14px\">\u0627\u062D\u062A\u0641\u0638 \u0628\u0643\u0648\u062F \u0627\u0644\u062D\u062C\u0632 \u062F\u0647. \u0648\u0644\u0648 \u0645\u0634 \u0647\u062A\u0642\u062F\u0631 \u062A\u062C\u064A \u0643\u0644\u0645 \u0627\u0644\u0639\u064A\u0627\u062F\u0629 \u0639\u0634\u0627\u0646 \u0627\u0644\u0645\u064A\u0639\u0627\u062F \u064A\u062A\u0641\u0636\u0649 \u0644\u062D\u062F \u062A\u0627\u0646\u064A.</div>\n  </main>");
 }
 function mineLookup() {
   return _mineLookup.apply(this, arguments);
@@ -2728,7 +2741,7 @@ function viewDoc() {
   var upc = DB.appointments.filter(function (a) {
     return a.date >= t && a.status !== 'cancel' && (!sel || !a.clinicId || String(a.clinicId) === String(sel.clinicId));
   }).length;
-  return "".concat(topbar('doc'), "\n  <main>\n    ").concat(switcher, "\n    ").concat(DB.visits.filter(function (v) {
+  return "".concat(topbar('doc'), "\n  <main>\n    ").concat(switcher, "\n    ").concat(sel ? "<div class=\"qdoc\"><div class=\"ql\"><div class=\"qs\">\u062F\u0648\u0631 \u0627\u0644\u0639\u064A\u0627\u062F\u0629</div><div class=\"qv\" id=\"qDocTxt\">\u0628\u0646\u062C\u064A\u0628 \u062D\u0627\u0644\u0629 \u0627\u0644\u062F\u0648\u0631\u2026</div></div><button class=\"btn primary sm\" onclick=\"qNext()\">\u0627\u0644\u062A\u0627\u0644\u064A \u203A</button></div>" : '', "\n    ").concat(DB.visits.filter(function (v) {
     return v.status === 'new' && inCl(v);
   }).length ? "<div class=\"sec\"><h2>\u0637\u0644\u0628\u0627\u062A \u0632\u064A\u0627\u0631\u0629 \u0645\u0646\u0632\u0644\u064A\u0629</h2>".concat(DB.visits.filter(function (v) {
     return v.status === 'new' && inCl(v);
@@ -3666,6 +3679,9 @@ function renderView() {
     draftApply();
     restoreFocus();
   } catch (e) {}
+  try {
+    qAfterRender();
+  } catch (e) {}
   document.title = (DB.clinic && DB.clinic.name || 'عيادتك') + ' · عيادتك';
 }
 function typingNow() {
@@ -3815,7 +3831,8 @@ function applyClinic(c) {
     close: c.close || DB.clinic.close,
     slotMin: c.slotMin || DB.clinic.slotMin,
     days: c.days || DB.clinic.days,
-    photo: c.photo !== undefined ? c.photo || '' : DB.clinic.photo || ''
+    photo: c.photo !== undefined ? c.photo || '' : DB.clinic.photo || '',
+    clinicId: c.clinicId || DB.clinic.clinicId
   });
   save();
 }
@@ -3982,14 +3999,218 @@ function jsonp(url, ms) {
     document.head.appendChild(sc);
   });
 }
+
+/* ====== الدور الحيّ: طابور لكل عيادة ====== */
+var qTimer = null,
+  qTgt = null,
+  qData = null,
+  qBad = false;
+function qStop() {
+  if (qTimer) {
+    clearInterval(qTimer);
+    qTimer = null;
+  }
+  qTgt = null;
+}
+function qStart(clinicId, doc, apptId) {
+  qStop();
+  qTgt = {
+    clinicId: String(clinicId || ''),
+    doc: String(doc || ''),
+    apptId: String(apptId || '')
+  };
+  qData = null;
+  qBad = false;
+  qFetch();
+  qTimer = setInterval(qFetch, 12000);
+}
+function qFetch() {
+  return _qFetch.apply(this, arguments);
+}
+function _qFetch() {
+  _qFetch = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+    var t, u, r, _t2;
+    return _regenerator().w(function (_context3) {
+      while (1) switch (_context3.p = _context3.n) {
+        case 0:
+          t = qTgt;
+          if (!(!t || !t.clinicId)) {
+            _context3.n = 1;
+            break;
+          }
+          return _context3.a(2);
+        case 1:
+          _context3.p = 1;
+          u = SYNC_URL + '?q=1&clinic=' + encodeURIComponent(t.clinicId) + '&doc=' + encodeURIComponent(t.doc) + '&date=' + encodeURIComponent(todayISO()) + (t.apptId ? '&appt=' + encodeURIComponent(t.apptId) : '') + '&t=' + Date.now();
+          _context3.n = 2;
+          return jsonp(u, 8000);
+        case 2:
+          r = _context3.v;
+          if (r && r.ok) {
+            qData = r;
+            qBad = false;
+          } else {
+            qBad = true;
+          }
+          _context3.n = 4;
+          break;
+        case 3:
+          _context3.p = 3;
+          _t2 = _context3.v;
+          qBad = true;
+        case 4:
+          if (qTgt && qTgt.clinicId === t.clinicId && qTgt.apptId === t.apptId) qPaint();
+        case 5:
+          return _context3.a(2);
+      }
+    }, _callee2, null, [[1, 3]]);
+  }));
+  return _qFetch.apply(this, arguments);
+}
+function qWaitTxt(mins) {
+  var m = Math.max(0, Math.round(mins));
+  if (m === 0) return 'على طول';
+  if (m === 1) return 'حوالي دقيقة';
+  if (m === 2) return 'حوالي دقيقتين';
+  if (m < 60) return 'حوالي ' + m + (m <= 10 ? ' دقايق' : ' دقيقة');
+  var h = Math.floor(m / 60),
+    r = m % 60;
+  return 'حوالي ' + h + ' ساعة' + (r ? ' و' + r + ' دقيقة' : '');
+}
+function qPaint() {
+  var box = document.getElementById('qBox');
+  var dt = document.getElementById('qDocTxt');
+  if (!box && !dt) return;
+  var d = qData;
+  if (!d) {
+    if (box) {
+      box.className = 'qbox err';
+      box.innerHTML = '<div class="qmut">مش قادرين نجيب حالة الدور دلوقتي</div>';
+    }
+    if (dt) dt.textContent = 'مش قادر أجيب حالة الدور دلوقتي';
+    return;
+  }
+  var sm = Number(d.slotMin) || 20,
+    ah = Math.max(0, Number(d.ahead) || 0),
+    sv = Number(d.served) || 0,
+    pos = Number(d.pos);
+  var wt = qWaitTxt(ah * sm);
+  if (box) {
+    var cls = 'qbox',
+      html = '';
+    if (pos >= 0 && pos < sv) {
+      html = '<div class="qbig">دورك عدّى</div><div class="qmut">كلّم الاستقبال في العيادة</div>';
+    } else if (pos >= 0 && ah === 0) {
+      cls += ' turn';
+      html = '<div class="qbig">دورك دلوقتي</div><div class="qmut">ادخل للدكتور · بنحدّث الدور كل ١٠ ثواني</div>';
+    } else if (pos >= 0 && ah === 1) {
+      cls += ' soon';
+      html = '<div class="qbig">فاضل قبلك واحد</div><div class="qmut">قرّب دورك · الانتظار المتوقع ' + wt + '</div>';
+    } else if (pos >= 0) {
+      html = '<div class="qbig">فاضل قبلك ' + ah + '</div><div class="qmut">الانتظار المتوقع ' + wt + '</div>';
+    } else if (ah === 0) {
+      cls += ' turn';
+      html = '<div class="qbig">مفيش مستنيين دلوقتي</div><div class="qmut">تقدر تحجز وتيجي على طول</div>';
+    } else {
+      html = '<div class="qbig">فيه ' + ah + ' مستنيين دلوقتي</div><div class="qmut">الانتظار المتوقع ' + wt + '</div>';
+    }
+    if (qBad) html += '<div class="qmut">آخر تحديث اتعذر — بنحاول تاني</div>';
+    box.className = cls;
+    box.innerHTML = html;
+  }
+  if (dt) {
+    dt.textContent = d.waiting > 0 ? 'مستني ' + d.waiting + ' · اتخدم ' + sv + ' من ' + d.total : 'مفيش مستنيين · اتخدم ' + sv + ' من ' + d.total;
+  }
+}
+function qNext() {
+  return _qNext.apply(this, arguments);
+}
+function _qNext() {
+  _qNext = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+    var sel, r, _t3;
+    return _regenerator().w(function (_context4) {
+      while (1) switch (_context4.p = _context4.n) {
+        case 0:
+          sel = docClinicSel();
+          if (sel) {
+            _context4.n = 1;
+            break;
+          }
+          return _context4.a(2, toast('اختار العيادة الأول'));
+        case 1:
+          _context4.p = 1;
+          _context4.n = 2;
+          return api({
+            action: 'qnext',
+            token: tok(),
+            clinicId: String(sel.clinicId),
+            date: todayISO()
+          });
+        case 2:
+          r = _context4.v;
+          if (!(r && r.ok)) {
+            _context4.n = 4;
+            break;
+          }
+          if (r.state) {
+            qData = r.state;
+            qBad = false;
+            qPaint();
+          }
+          _context4.n = 3;
+          return pull(true);
+        case 3:
+          render();
+          _context4.n = 5;
+          break;
+        case 4:
+          toast('مش قادر أحدّث الدور — جرّب تاني');
+        case 5:
+          _context4.n = 7;
+          break;
+        case 6:
+          _context4.p = 6;
+          _t3 = _context4.v;
+          toast('مش قادر أوصل للسيرفر');
+        case 7:
+          return _context4.a(2);
+      }
+    }, _callee3, null, [[1, 6]]);
+  }));
+  return _qNext.apply(this, arguments);
+}
+function qAfterRender() {
+  try {
+    var h = (location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
+    var a = h[0] || '',
+      b = h[1] || '';
+    if (a === 'confirm' && b) {
+      var ap = (DB.appointments || []).find(function (x) {
+        return x.id === b;
+      });
+      if (ap) return qStart(ap.clinicId || 'c1', ap.doc || DB.clinic.doc, ap.id);
+    }
+    if (a === 'c' && b) {
+      var cl = (typeof CLINICS !== 'undefined' ? CLINICS : []).find(function (x) {
+        return x.doc === b;
+      });
+      if (cl) return qStart(cl.clinicId || 'c1', cl.doc, '');
+    }
+    if (a === 'doc' && !b && MODE === 'doctor' && isDoc()) {
+      var s = docClinicSel();
+      if (s) return qStart(String(s.clinicId), String(DB.clinic.doc || ''), '');
+    }
+  } catch (e) {}
+  qStop();
+}
 function api(_x) {
   return _api.apply(this, arguments);
 }
 function _api() {
-  _api = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(obj) {
-    var ctl, tid, opts, req, guard, res, txt, _t2, _t3;
-    return _regenerator().w(function (_context3) {
-      while (1) switch (_context3.p = _context3.n) {
+  _api = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(obj) {
+    var ctl, tid, opts, req, guard, res, txt, _t4, _t5;
+    return _regenerator().w(function (_context5) {
+      while (1) switch (_context5.p = _context5.n) {
         case 0:
           ctl = null, tid = null;
           opts = {
@@ -4000,7 +4221,7 @@ function _api() {
             },
             body: JSON.stringify(obj)
           };
-          _context3.p = 1;
+          _context5.p = 1;
           if (typeof AbortController !== 'undefined') {
             ctl = new AbortController();
             opts.signal = ctl.signal;
@@ -4014,36 +4235,36 @@ function _api() {
               rej(new Error('timeout'));
             }, 20000);
           });
-          _context3.n = 2;
+          _context5.n = 2;
           return Promise.race([req, guard]);
         case 2:
-          res = _context3.v;
+          res = _context5.v;
           if (tid) clearTimeout(tid);
           if (res) {
-            _context3.n = 3;
+            _context5.n = 3;
             break;
           }
           throw new Error('no response');
         case 3:
-          _context3.n = 4;
+          _context5.n = 4;
           return res.text();
         case 4:
-          txt = _context3.v;
-          _context3.p = 5;
-          return _context3.a(2, JSON.parse(txt));
+          txt = _context5.v;
+          _context5.p = 5;
+          return _context5.a(2, JSON.parse(txt));
         case 6:
-          _context3.p = 6;
-          _t2 = _context3.v;
+          _context5.p = 6;
+          _t4 = _context5.v;
           throw new Error('bad response');
         case 7:
-          _context3.p = 7;
-          _t3 = _context3.v;
+          _context5.p = 7;
+          _t5 = _context5.v;
           if (tid) clearTimeout(tid);
-          throw _t3;
+          throw _t5;
         case 8:
-          return _context3.a(2);
+          return _context5.a(2);
       }
-    }, _callee2, null, [[5, 6], [1, 7]]);
+    }, _callee4, null, [[5, 6], [1, 7]]);
   }));
   return _api.apply(this, arguments);
 }
@@ -4126,35 +4347,35 @@ function pull(_x2) {
   return _pull.apply(this, arguments);
 }
 function _pull() {
-  _pull = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(force) {
-    var t, r, changed, selP, d, empty, rDel, allDel, gone, n0, focus, _t4;
-    return _regenerator().w(function (_context4) {
-      while (1) switch (_context4.p = _context4.n) {
+  _pull = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(force) {
+    var t, r, changed, selP, d, empty, rDel, allDel, gone, n0, focus, _t6;
+    return _regenerator().w(function (_context6) {
+      while (1) switch (_context6.p = _context6.n) {
         case 0:
           if (!(!SYNC_ON || syncBusy && !force)) {
-            _context4.n = 1;
+            _context6.n = 1;
             break;
           }
-          return _context4.a(2);
+          return _context6.a(2);
         case 1:
           t = tok();
           if (t) {
-            _context4.n = 2;
+            _context6.n = 2;
             break;
           }
-          return _context4.a(2);
+          return _context6.a(2);
         case 2:
           syncBusy = true;
-          _context4.p = 3;
-          _context4.n = 4;
+          _context6.p = 3;
+          _context6.n = 4;
           return api({
             action: 'sync',
             token: t
           });
         case 4:
-          r = _context4.v;
+          r = _context6.v;
           if (!(r && r.ok)) {
-            _context4.n = 5;
+            _context6.n = 5;
             break;
           }
           changed = false;
@@ -4207,33 +4428,33 @@ function _pull() {
             if (!typingNow()) render();
           }
           syncChip('✓ متزامن', false);
-          _context4.n = 7;
+          _context6.n = 7;
           break;
         case 5:
           if (!(r && r.error === 'auth')) {
-            _context4.n = 6;
+            _context6.n = 6;
             break;
           }
           setTok('');
           syncChip('محتاج تسجيل دخول', true);
           if (/^#\/doc/.test(location.hash)) render();
-          _context4.n = 7;
+          _context6.n = 7;
           break;
         case 6:
           throw new Error('bad');
         case 7:
-          _context4.n = 9;
+          _context6.n = 9;
           break;
         case 8:
-          _context4.p = 8;
-          _t4 = _context4.v;
+          _context6.p = 8;
+          _t6 = _context6.v;
           syncChip('مش متزامن — حاول تاني', true);
         case 9:
           syncBusy = false;
         case 10:
-          return _context4.a(2);
+          return _context6.a(2);
       }
-    }, _callee3, null, [[3, 8]]);
+    }, _callee5, null, [[3, 8]]);
   }));
   return _pull.apply(this, arguments);
 }
