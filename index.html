@@ -4013,15 +4013,22 @@ function qStop() {
   qTgt = null;
 }
 function qStart(clinicId, doc, apptId, date) {
+  var nid = String(clinicId || ''),
+    nap = String(apptId || ''),
+    ndt = String(date || todayISO());
+  var same = !!(qTgt && qTgt.clinicId === nid && qTgt.apptId === nap && qTgt.date === ndt);
   qStop();
   qTgt = {
-    clinicId: String(clinicId || ''),
+    clinicId: nid,
     doc: String(doc || ''),
-    apptId: String(apptId || ''),
-    date: String(date || todayISO())
+    apptId: nap,
+    date: ndt
   };
-  qData = null;
-  qBad = false;
+  if (!same) {
+    qData = null;
+    qBad = false;
+  }
+  if (qData) qPaint();
   qFetch();
   qTimer = setInterval(qFetch, 12000);
 }
