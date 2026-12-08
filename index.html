@@ -4012,12 +4012,13 @@ function qStop() {
   }
   qTgt = null;
 }
-function qStart(clinicId, doc, apptId) {
+function qStart(clinicId, doc, apptId, date) {
   qStop();
   qTgt = {
     clinicId: String(clinicId || ''),
     doc: String(doc || ''),
-    apptId: String(apptId || '')
+    apptId: String(apptId || ''),
+    date: String(date || todayISO())
   };
   qData = null;
   qBad = false;
@@ -4041,7 +4042,7 @@ function _qFetch() {
           return _context3.a(2);
         case 1:
           _context3.p = 1;
-          u = SYNC_URL + '?q=1&clinic=' + encodeURIComponent(t.clinicId) + '&doc=' + encodeURIComponent(t.doc) + '&date=' + encodeURIComponent(todayISO()) + (t.apptId ? '&appt=' + encodeURIComponent(t.apptId) : '') + '&t=' + Date.now();
+          u = SYNC_URL + '?q=1&clinic=' + encodeURIComponent(t.clinicId) + '&doc=' + encodeURIComponent(t.doc) + '&date=' + encodeURIComponent(t.date || todayISO()) + (t.apptId ? '&appt=' + encodeURIComponent(t.apptId) : '') + '&t=' + Date.now();
           _context3.n = 2;
           return jsonp(u, 8000);
         case 2:
@@ -4088,6 +4089,13 @@ function qPaint() {
       box.innerHTML = '<div class="qmut">مش قادرين نجيب حالة الدور دلوقتي</div>';
     }
     if (dt) dt.textContent = 'مش قادر أجيب حالة الدور دلوقتي';
+    return;
+  }
+  var future = !!d.date && String(d.date) !== todayISO();
+  if (future && box) {
+    box.className = 'qbox';
+    box.innerHTML = '<div class="qbig">دورك يوم ' + esc(dayName(d.date)) + ' ' + esc(fmtDate(d.date)) + '</div><div class="qmut">أرقام الدور بتظهر يوم الحجز نفسه</div>';
+    if (dt) dt.textContent = d.waiting > 0 ? 'مستني ' + d.waiting + ' · اتخدم ' + d.served + ' من ' + d.total : 'مفيش مستنيين · اتخدم ' + d.served + ' من ' + d.total;
     return;
   }
   var sm = Number(d.slotMin) || 20,
@@ -4188,7 +4196,7 @@ function qAfterRender() {
       var ap = (DB.appointments || []).find(function (x) {
         return x.id === b;
       });
-      if (ap) return qStart(ap.clinicId || 'c1', ap.doc || DB.clinic.doc, ap.id);
+      if (ap) return qStart(ap.clinicId || 'c1', ap.doc || DB.clinic.doc, ap.id, ap.date || todayISO());
     }
     if (a === 'c' && b) {
       var cl = (typeof CLINICS !== 'undefined' ? CLINICS : []).find(function (x) {
